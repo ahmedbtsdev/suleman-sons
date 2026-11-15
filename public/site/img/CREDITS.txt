@@ -1,0 +1,26 @@
+Photo credits - Suleman Sons Contractors & Builders website
+All photos from Unsplash (Unsplash License). They are stock placeholders until the client supplies real project photos. Resized to 1600px long side; commercial-frontage.jpg cropped ~4.5% from the left edge to remove a road sign.
+
+site-structure.jpg
+  Photographer: Saumya jain
+  Photo page:   https://unsplash.com/photos/a-building-is-under-construction-with-scaffolding-2wqCQc9WpIw
+  Image URL:    https://images.unsplash.com/photo-1747192904662-e03e8da1e0ab?auto=format&fit=crop&w=1600&q=80
+
+finished-interior.jpg
+  Photographer: Sanju Pandita
+  Photo page:   https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-ceiling-fan---huvLei2Y4
+  Image URL:    https://images.unsplash.com/photo-1713192704825-74a0017f585d?auto=format&fit=crop&w=1600&q=80
+
+commercial-frontage.jpg
+  Photographer: Maciej Drążkiewicz
+  Photo page:   https://unsplash.com/photos/a-building-with-many-windows-FjagHmZAq38
+  Image URL:    https://images.unsplash.com/photo-1659384897789-392e674bde56?auto=format&fit=crop&w=1600&q=80
+
+house-facade.jpg
+  Photographer: Pixasquare
+  Photo page:   https://unsplash.com/photos/white-concrete-house-near-green-tree-during-daytime-4ojhpgKpS68
+  Image URL:    https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=1600&q=80
+  Shows: a finished white-plastered modern two-storey house with a flat roof, garage, front porch, lawn and low boundary wall, daylight. 1600x1600.
+
+logo.png      Suleman Sons logo (client-supplied). Also used as the favicon.
+og-share.png  Social share (Open Graph / Twitter) image (client-supplied).

@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Filament\Resources\Leads\Pages;
+
+use App\Filament\Resources\Leads\LeadResource;
+use Filament\Actions\ViewAction;
+use Filament\Resources\Pages\EditRecord;
+
+class EditLead extends EditRecord
+{
+    protected static string $resource = LeadResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [ViewAction::make()];
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return static::getResource()::getUrl('view', ['record' => $this->getRecord()]);
+    }
+}

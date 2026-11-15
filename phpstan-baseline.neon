@@ -1,0 +1,775 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Actions/Leads/AssignLead.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Actions/Users/InviteUser.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Actions/Users/InviteUser.php
+
+		-
+			message: '#^Method App\\Casts\\LocalizedContent\:\:set\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Casts/LocalizedContent.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<TModel of Illuminate\\Database\\Eloquent\\Model\>\:\:published\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Cms/ContentOverlay.php
+
+		-
+			message: '#^Method App\\Cms\\ContentOverlay\:\:items\(\) should return Illuminate\\Database\\Eloquent\\Collection\<int, TModel of Illuminate\\Database\\Eloquent\\Model\> but returns Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Cms/ContentOverlay.php
+
+		-
+			message: '#^Cannot call method format\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Console/Commands/Leads/SendDailyDigest.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Console/Commands/Leads/SendDailyDigest.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>reference" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Console/Commands/Leads/SendDailyDigest.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:publish\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Console/Commands/PublishScheduledContent.php
+
+		-
+			message: '#^Method App\\Enums\\LeadSource\:\:manualOptions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Enums/LeadSource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>indexingEnabled" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Estimator/CatalogLoader.php
+
+		-
+			message: '#^Method App\\Estimator\\Data\\Catalog\:\:orderedStages\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Estimator/Data/Catalog.php
+
+		-
+			message: '#^Method App\\Estimator\\EstimateInput\:\:addonKeys\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Estimator/EstimateInput.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>isPlaceholder" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Estimator/EstimatorEngine.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>isVerified" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Estimator/EstimatorEngine.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>multiplier" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Estimator/EstimatorEngine.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>mumtyFactor" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Estimator/EstimatorEngine.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>travelMaxPkr" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Estimator/EstimatorEngine.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>travelMinPkr" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Estimator/EstimatorEngine.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>unit" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Estimator/EstimatorEngine.php
+
+		-
+			message: '#^Dead catch \- Throwable is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: app/Estimator/EstimatorSettingsConfig.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Clusters/Estimator/Pages/TestCalculator.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 2
+			path: app/Filament/Clusters/Estimator/Pages/TestCalculator.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 2
+			path: app/Filament/Clusters/Estimator/Pages/TestCalculator.php
+
+		-
+			message: '#^Property App\\Models\\RateVersion\:\:\$status \(string\) does not accept App\\Enums\\RateVersionStatus\:\:Draft\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Filament/Clusters/Estimator/Resources/RateVersions/Pages/CreateRateVersion.php
+
+		-
+			message: '#^Cannot call method lt\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Clusters/Estimator/Resources/RateVersions/Pages/EditRateVersion.php
+
+		-
+			message: '#^Cannot call method toDateString\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Clusters/Estimator/Resources/RateVersions/Pages/EditRateVersion.php
+
+		-
+			message: '#^Cannot call method format\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Filament/Clusters/Estimator/Resources/RateVersions/RateVersionResource.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Clusters/Estimator/Resources/RateVersions/RateVersionResource.php
+
+		-
+			message: '#^Anonymous function never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Filament/Clusters/Estimator/Support/EstimatorForm.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 3
+			path: app/Filament/Clusters/Estimator/Support/RateVersionExporter.php
+
+		-
+			message: '#^Cannot call method toDateString\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Filament/Clusters/Estimator/Support/RateVersionExporter.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>key" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Clusters/Estimator/Support/RateVersionExporter.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:visibleTo\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/FollowUps/FollowUpResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tags\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Leads/LeadActions.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\Leads\\LeadActions\:\:assigneeOptions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/Leads/LeadActions.php
+
+		-
+			message: '#^Parameter \#1 \$lead of method App\\Actions\\Leads\\AssignLead\:\:assign\(\) expects App\\Models\\Lead, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Leads/LeadActions.php
+
+		-
+			message: '#^Parameter \#1 \$lead of method App\\Actions\\Leads\\ChangeLeadStatus\:\:handle\(\) expects App\\Models\\Lead, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Leads/LeadActions.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type App\\Models\\User\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/Leads/LeadActions.php
+
+		-
+			message: '#^Parameter \#1 \$modelOrId of method Spatie\\Activitylog\\ActivityLogger\:\:causedBy\(\) expects Illuminate\\Database\\Eloquent\\Model\|int\|string\|null, Illuminate\\Contracts\\Auth\\Authenticatable given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Leads/LeadExporter.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:visibleTo\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Leads/LeadResource.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\Leads\\LeadResource\:\:applyGlobalSearchAttributeConstraints\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Filament/Resources/Leads/LeadResource.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\Leads\\RelationManagers\\SubmissionsRelationManager\:\:flatPayload\(\) should return array\<string, string\> but returns array\<int, string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Filament/Resources/Leads/RelationManagers/SubmissionsRelationManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:missingAlt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/MediaAssets/MediaAssetResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$pending_changes_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$publish_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$published_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:discardDraft\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:draftableRelations\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:hasPendingChanges\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:isLive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:liveRelationIds\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:publish\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:saveDraft\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:schedule\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:withPendingChanges\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\Pages\\EditDraftableRecord\:\:mutateContentBeforeFill\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\Pages\\EditDraftableRecord\:\:mutateContentBeforeFill\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/Pages/EditDraftableRecord.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:restoreRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/RelationManagers/RevisionsRelationManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:snapshot\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/RelationManagers/RevisionsRelationManager.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Filament/Resources/RelationManagers/RevisionsRelationManager.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Filament/Resources/RelationManagers/RevisionsRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Users/Pages/EditUser.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Users/UserResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:getTranslation\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Support/TranslatableFormData.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\Api\\V1\\StoreCallbackRequest\:\:decodedUtm\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/Api/V1/StoreCallbackRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\Api\\V1\\StoreEnquiryRequest\:\:decodedUtm\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/Api/V1/StoreEnquiryRequest.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/FollowUp.php
+
+		-
+			message: '#^Parameter \#1 \$content of static method App\\Casts\\LocalizedContent\:\:resolve\(\) expects array\<string, mixed\>\|null, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/JourneyChapter.php
+
+		-
+			message: '#^Call to an undefined method Spatie\\Image\\Drivers\\ImageDriver\:\:performOnCollections\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Lead.php
+
+		-
+			message: '#^Call to function method_exists\(\) with App\\Models\\MaterialGuide and ''getTranslation'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/MaterialGuide.php
+
+		-
+			message: '#^Call to function method_exists\(\) with App\\Models\\MaterialGuide and ''isLive'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/MaterialGuide.php
+
+		-
+			message: '#^Parameter \#1 \$content of static method App\\Casts\\LocalizedContent\:\:resolve\(\) expects array\<string, mixed\>\|null, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/MaterialGuide.php
+
+		-
+			message: '#^Call to an undefined method Spatie\\Image\\Drivers\\ImageDriver\:\:performOnCollections\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Models/MediaAsset.php
+
+		-
+			message: '#^Class App\\Models\\MediaAsset uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/MediaAsset.php
+
+		-
+			message: '#^Call to function method_exists\(\) with App\\Models\\Page and ''getTranslation'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/Page.php
+
+		-
+			message: '#^Call to function method_exists\(\) with App\\Models\\Page and ''isLive'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/Page.php
+
+		-
+			message: '#^Call to function method_exists\(\) with App\\Models\\Post and ''getTranslation'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/Post.php
+
+		-
+			message: '#^Call to function method_exists\(\) with App\\Models\\Post and ''isLive'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/Post.php
+
+		-
+			message: '#^Call to function method_exists\(\) with App\\Models\\Project and ''getTranslation'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/Project.php
+
+		-
+			message: '#^Call to function method_exists\(\) with App\\Models\\Project and ''isLive'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/Project.php
+
+		-
+			message: '#^Call to function method_exists\(\) with App\\Models\\Service and ''getTranslation'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/Service.php
+
+		-
+			message: '#^Call to function method_exists\(\) with App\\Models\\Service and ''isLive'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/Service.php
+
+		-
+			message: '#^Method App\\Models\\Service\:\:draftableRelations\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Models/Service.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Notifications/Leads/FollowUpReminderNotification.php
+
+		-
+			message: '#^Cannot call method timezone\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Notifications/Leads/FollowUpReminderNotification.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Estimate\:\:\$e\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Estimator/EstimateStats.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Estimate\:\:\$estimates_count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Estimator/EstimateStats.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Estimate\:\:\$l\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Estimator/EstimateStats.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Estimate\:\:\$linked_count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Estimator/EstimateStats.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Estimate\:\:\$p\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Estimator/EstimateStats.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Estimate\:\:\$priced_count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Estimator/EstimateStats.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Estimate\:\:\$sum_internal_max_pkr\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Estimator/EstimateStats.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Estimate\:\:\$sum_internal_min_pkr\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Estimator/EstimateStats.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Estimate\:\:\$sum_plot_area_sqft\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Estimator/EstimateStats.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Estimate\:\:\$sum_total_covered_sqft\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Estimator/EstimateStats.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\EstimateDailyStat\:\:\$e\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Estimator/EstimateStats.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\EstimateDailyStat\:\:\$l\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Estimator/EstimateStats.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\EstimateDailyStat\:\:\$p\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Estimator/EstimateStats.php
+
+		-
+			message: '#^Cannot call method toDateString\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Services/Estimator/PublicEstimatorConfig.php
+
+		-
+			message: '#^Parameter \#1 \$callback of function array_map expects \(callable\(string\)\: mixed\)\|null, Closure\(array\)\: array\{background\: string, label\: string\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Estimator/PublicEstimatorConfig.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Services/Estimator/RateVersionService.php
+
+		-
+			message: '#^Cannot call method toDateString\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 5
+			path: app/Services/Estimator/RateVersionService.php
+
+		-
+			message: '#^Cannot call method format\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Services/Leads/LeadTimeline.php
+
+		-
+			message: '#^Cannot call method getColor\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Services/Leads/LeadTimeline.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 5
+			path: app/Services/Leads/LeadTimeline.php
+
+		-
+			message: '#^Parameter \#1 \$array of function usort contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/Leads/LeadTimeline.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function usort contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/Leads/LeadTimeline.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Leads/LeadTimeline.php
+
+		-
+			message: '#^Method App\\Services\\Seo\\JsonLdBuilder\:\:breadcrumbs\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Seo/JsonLdBuilder.php
+
+		-
+			message: '#^Method App\\Services\\Seo\\JsonLdBuilder\:\:clean\(\) has parameter \$node with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Seo/JsonLdBuilder.php
+
+		-
+			message: '#^Method App\\Services\\Seo\\JsonLdBuilder\:\:clean\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Seo/JsonLdBuilder.php
+
+		-
+			message: '#^Method App\\Services\\Seo\\JsonLdBuilder\:\:document\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Seo/JsonLdBuilder.php
+
+		-
+			message: '#^Method App\\Services\\Seo\\JsonLdBuilder\:\:genericPage\(\) has parameter \$meta with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Seo/JsonLdBuilder.php
+
+		-
+			message: '#^Method App\\Services\\Seo\\JsonLdBuilder\:\:genericPage\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Seo/JsonLdBuilder.php
+
+		-
+			message: '#^Method App\\Services\\Seo\\JsonLdBuilder\:\:home\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Seo/JsonLdBuilder.php
+
+		-
+			message: '#^Method App\\Services\\Seo\\JsonLdBuilder\:\:projectPage\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Seo/JsonLdBuilder.php
+
+		-
+			message: '#^Method App\\Services\\Seo\\JsonLdBuilder\:\:servicePage\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Seo/JsonLdBuilder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:getTranslation\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/Seo/SeoResolver.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>meta_title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Seo/SeoResolver.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>robots_follow" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Seo/SeoResolver.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>robots_index" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Seo/SeoResolver.php
+
+		-
+			message: '#^Property App\\Settings\\ContactSettings\:\:\$business_hours type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Settings/ContactSettings.php
+
+		-
+			message: '#^Property App\\Settings\\ContactSettings\:\:\$emails type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Settings/ContactSettings.php
+
+		-
+			message: '#^Property App\\Settings\\ContactSettings\:\:\$phones type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Settings/ContactSettings.php
+
+		-
+			message: '#^Property App\\Settings\\GeneralSettings\:\:\$registration_numbers type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Settings/GeneralSettings.php

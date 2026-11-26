@@ -32,3 +32,5 @@ Thumbs.db
 # Kept local, not committed (owner decision)
 /BACKEND-PLAN.md
 /UserGuide.pdf
+/DEPLOYMENT.md
+/docs

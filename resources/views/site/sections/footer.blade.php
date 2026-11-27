@@ -25,7 +25,7 @@
       <p>{{ $c['finale_text'] }}</p>
       <div class="finale__ctas">
 @foreach ($c['finale_ctas'] ?? [] as $i => $cta)
-        <a class="{{ $ctaClasses[$i] ?? 'btn btn--line-light' }}" href="{{ $cta['href'] }}">{{ $cta['label'] }}@if ($i === 0) <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>@endif</a>
+        <a class="{{ $ctaClasses[$i] ?? 'btn btn--line-light' }}" href="{{ \App\Cms\HomeViewModel::anchorHref((string) $cta['href']) }}">{{ $cta['label'] }}@if ($i === 0) <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>@endif</a>
 @endforeach
       </div>
     </div>

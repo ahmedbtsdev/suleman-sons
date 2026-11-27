@@ -20,6 +20,7 @@ use App\Models\ProjectCategory;
 use App\Models\Review;
 use App\Models\Service;
 use App\Models\ServiceArea;
+use App\Models\TeamMember;
 use App\Services\Estimator\PublicEstimatorConfig;
 use App\Settings\BrandingSettings;
 use App\Settings\ContactSettings;
@@ -65,6 +66,9 @@ final class HomeViewModel
 
     /** @var Collection<int, Commitment> */
     public Collection $commitments;
+
+    /** @var Collection<int, TeamMember> home "Our team" section (show_on_site, in order; the first is featured) */
+    public Collection $team;
 
     /** @var Collection<int, Review> publishable reviews (6.12), empty until real approved reviews exist */
     public Collection $reviews;
@@ -135,6 +139,7 @@ final class HomeViewModel
         $this->projects = $overlay->items(Project::class, fn ($q) => $q->where('show_on_home', true)->with('category')->ordered());
         $this->materials = $overlay->items(MaterialGuide::class, fn ($q) => $q->ordered());
         $this->commitments = $overlay->items(Commitment::class, fn ($q) => $q->where('is_active', true)->ordered());
+        $this->team = $overlay->items(TeamMember::class, fn ($q) => $q->where('show_on_site', true)->ordered());
         // M12 (track H): reviews section mode with the 6.12 fallback (never an empty block, never unverified reviews).
         $this->reviews = self::publishableReviews();
         $this->reviewsMode = self::resolveReviewsMode((string) ($this->c('customer-reviews')['mode'] ?? 'commitments'), $this->reviews->isNotEmpty());
@@ -218,8 +223,22 @@ final class HomeViewModel
         return match ($item->link_type) {
             'page' => $item->page !== null ? url('/'.$item->page->slug) : '#',
             'url' => (string) $item->url,
-            default => (string) ($item->anchor ?? '#'),
+            default => self::anchorHref((string) ($item->anchor ?? '#')),
         };
+    }
+
+    /**
+     * A home-section anchor ("#faqs"). On inner pages (contact, legal, projects...) it points back to the
+     * home page; on the home page, its preview and in the static export (no route) it stays a bare anchor.
+     */
+    public static function anchorHref(string $anchor): string
+    {
+        $route = request()->route()?->getName();
+        if ($anchor === '#' || ! str_starts_with($anchor, '#') || $route === null || str_ends_with($route, 'site.home') || $route === 'preview.show' || str_starts_with($route, 'api.')) {
+            return $anchor;
+        }
+
+        return url('/').'/'.$anchor;
     }
 
     public static function numberWord(int $n, bool $capitalise = false): string
@@ -247,6 +266,12 @@ final class HomeViewModel
                         $ids[] = (int) $m->getAttribute($col);
                     }
                 }
+            }
+        }
+
+        foreach ($this->team as $member) {
+            if (is_numeric($member->photo_media_asset_id)) {
+                $ids[] = (int) $member->photo_media_asset_id;
             }
         }
 

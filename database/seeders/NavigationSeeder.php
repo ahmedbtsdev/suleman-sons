@@ -83,6 +83,12 @@ class NavigationSeeder extends Seeder
     /** @param array<string, mixed> $extra */
     private function item(string $menu, ?string $heading, string $label, string $anchor, array $extra = []): void
     {
+        // "Contact" opens the contact page (created by the 2026_11_26 migration) when it exists.
+        $contactId = $label === 'Contact' ? Page::query()->where('slug', 'contact')->value('id') : null;
+        if ($contactId !== null) {
+            $extra = array_merge(['link_type' => 'page', 'page_id' => $contactId, 'anchor' => null], $extra);
+        }
+
         $this->seedPublished(NavigationItem::class, ['menu' => $menu, 'sort' => ++$this->sort], array_merge([
             'group_heading' => $heading === null ? null : ['en' => $heading],
             'label' => ['en' => $label],

@@ -4,7 +4,7 @@
 @section('main')
 @php
     $partials = [
-        'hero' => 'hero', 'company-introduction' => 'intro', 'why-choose' => 'why', 'construction-services' => 'services',
+        'hero' => 'hero', 'company-introduction' => 'intro', 'why-choose' => 'why', 'our-team' => 'team', 'construction-services' => 'services',
         'construction-journey' => 'journey', 'cost-estimator' => 'estimator', 'project-assistant' => 'assistant',
         'construction-process' => 'process', 'project-portfolio' => 'portfolio', 'materials-guide' => 'materials',
         'customer-reviews' => 'reviews', 'service-areas' => 'service-areas', 'faqs' => 'faqs', 'project-enquiry' => 'enquiry',

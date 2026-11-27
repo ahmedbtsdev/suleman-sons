@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-/** Team members (6.11). None seeded: never invent people. */
+/** Team members (6.11), shown in the home "Our team" section. The real team is added by the 2026_11_27 migration (owner-provided). */
 class TeamMember extends Model
 {
     use ContentModel;
@@ -19,11 +19,11 @@ class TeamMember extends Model
     public array $translatable = ['role_title', 'bio'];
 
     /** @var list<string> */
-    protected $fillable = ['name', 'role_title', 'bio', 'photo_media_asset_id', 'show_on_site', 'sort'];
+    protected $fillable = ['name', 'role_title', 'bio', 'experience_years', 'photo_media_asset_id', 'show_on_site', 'sort'];
 
     protected function casts(): array
     {
-        return ['show_on_site' => 'boolean', 'sort' => 'integer'];
+        return ['show_on_site' => 'boolean', 'sort' => 'integer', 'experience_years' => 'integer'];
     }
 
     /** @return BelongsTo<MediaAsset, $this> */

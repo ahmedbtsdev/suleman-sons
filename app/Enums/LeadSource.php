@@ -11,12 +11,13 @@ use Filament\Support\Contracts\HasLabel;
 enum LeadSource: string implements HasColor, HasLabel
 {
     /** Sources an API enquiry may claim (8.1). */
-    public const API_ENQUIRY = ['enquiry_form', 'estimator', 'assistant', 'service'];
+    public const API_ENQUIRY = ['enquiry_form', 'estimator', 'assistant', 'service', 'contact_page'];
 
     case EnquiryForm = 'enquiry_form';
     case Estimator = 'estimator';
     case Assistant = 'assistant';
     case Service = 'service';
+    case ContactPage = 'contact_page';
     case Callback = 'callback';
     case Whatsapp = 'whatsapp';
     case Phone = 'phone';
@@ -36,6 +37,7 @@ enum LeadSource: string implements HasColor, HasLabel
             self::Estimator => 'warning',
             self::Assistant => 'info',
             self::Service => 'success',
+            self::ContactPage => 'primary',
             self::Callback => 'danger',
             default => 'gray',
         };

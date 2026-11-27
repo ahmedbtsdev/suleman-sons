@@ -20,8 +20,12 @@ class PageController extends Controller
         $page = Page::query()->published()->with('seoMeta')->where('slug', $slug)->where('template', '!=', 'home')->firstOrFail();
         $locale = app()->getLocale();
         $meta = SeoResolver::for($page, $locale);
+        $contact = $page->template === 'contact';
+        if ($contact && empty($meta['schema_type'])) {
+            $meta['schema_type'] = 'ContactPage';
+        }
 
-        return view('site.page', [
+        return view($contact ? 'site.contact' : 'site.page', [
             'page' => $page,
             'vm' => new HomeViewModel(ContentOverlay::none(), $locale),
             'meta' => $meta,

@@ -19,6 +19,7 @@ return [
         'estimator' => 'Estimator',
         'assistant' => 'Project assistant',
         'service' => 'Service enquiry',
+        'contact_page' => 'Contact page',
         'callback' => 'Callback request',
         'whatsapp' => 'WhatsApp',
         'phone' => 'Phone',

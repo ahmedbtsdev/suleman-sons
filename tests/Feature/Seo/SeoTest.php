@@ -215,8 +215,11 @@ it('45: the home JSON-LD has a GeneralContractor without empty properties, an 8-
     expect($org['@id'])->toEndWith('/#org')
         ->and($org['name'])->toBe('Suleman Sons Contractors & Builders')
         ->and($org['areaServed'])->toBe([['@type' => 'City', 'name' => 'Gujranwala']])
-        // Contact, address, hours, geo and social are not set yet: omitted, never invented.
-        ->and($org)->not->toHaveKeys(['telephone', 'email', 'address', 'openingHoursSpecification', 'geo', 'sameAs']);
+        // The office address (Master City, owner-provided 2026-11-26) is set; contact, hours, geo and
+        // social are not set yet: omitted, never invented.
+        ->and($org)->toHaveKey('address')
+        ->and(json_encode($org['address']))->toContain('Master City')
+        ->and($org)->not->toHaveKeys(['telephone', 'email', 'openingHoursSpecification', 'geo', 'sameAs']);
 
     $faq = collect($doc['@graph'])->firstWhere('@type', 'FAQPage');
     expect($faq['mainEntity'])->toHaveCount(8)

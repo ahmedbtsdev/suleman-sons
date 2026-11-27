@@ -47,10 +47,10 @@ function st(){if(!t0){t0=P.now();}}
 function hidden(f){if(!f||F.source){return;}F.f=f;
 'source estimate_token assistant_answers utm landing_page referrer form_elapsed_ms locale'.split(' ').forEach(function(k){F[k]=el(f,k);});
 var h=el(f,C.honeypot||'company_website','text');h.className='rt-vh';h.tabIndex=-1;h.autocomplete='off';h.setAttribute('aria-hidden','true');
-F.source.value='enquiry_form';F.locale.value=L;
+F.def=f.getAttribute('data-source')||'enquiry_form';F.source.value=F.def;F.locale.value=L;
 var c=D.getElementById('prefill-clear');if(c){c.addEventListener('click',function(){source('');});}
 f.addEventListener('focusin',function(){st();lc();});f.addEventListener('input',st);}
-function source(s,a){if(!F.source){return;}if(s){st();}F.source.value=s||'enquiry_form';F.estimate_token.value=s==='estimator'&&gs('ss-estimate-token')||'';F.assistant_answers.value=s==='assistant'&&a?J(a):'';}
+function source(s,a){if(!F.source){return;}if(s){st();}F.source.value=s||F.def||'enquiry_form';F.estimate_token.value=s==='estimator'&&gs('ss-estimate-token')||'';F.assistant_answers.value=s==='assistant'&&a?J(a):'';}
 function stamp(){if(F.source){F.utm.value=J(um());F.landing_page.value=gs('ss-land')||'';F.referrer.value=gs('ss-ref')||'';F.form_elapsed_ms.value=t0?Math.round(P.now()-t0):'';}}
 /* captcha (8.8): provider script lazy-loaded on the form's first focus, token added on submit */
 function lc(){if(cL||!K.siteKey||K.provider==='none'){return;}cL=1;var s=ce('script'),d=ce('div');s.async=true;

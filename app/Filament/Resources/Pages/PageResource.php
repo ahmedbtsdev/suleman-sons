@@ -48,12 +48,14 @@ class PageResource extends Resource
                     ->afterStateUpdated(fn ($state, callable $set, ?Page $record) => $record === null ? $set('slug', Str::slug((string) $state)) : null),
                 TextInput::make('slug')->required()->maxLength(120)->unique(ignoreRecord: true)->alphaDash()
                     ->disabled(fn (?Page $record): bool => (bool) $record?->is_system)->dehydrated(fn (?Page $record): bool => ! $record?->is_system),
-                Select::make('template')->options(['home' => 'Home', 'legal' => 'Legal', 'generic' => 'Generic'])->required()->default('generic')
+                Select::make('template')->options(['home' => 'Home', 'contact' => 'Contact (quotation form)', 'legal' => 'Legal', 'generic' => 'Generic'])->required()->default('generic')
                     ->disabled(fn (?Page $record): bool => (bool) $record?->is_system)->dehydrated(fn (?Page $record): bool => ! $record?->is_system),
                 RichEditor::make('body')
                     ->toolbarButtons(['bold', 'italic', 'link', 'bulletList', 'orderedList', 'h3', 'undo', 'redo'])
                     ->visible(fn (?Page $record): bool => $record?->template !== 'home')
-                    ->helperText('Legal text: PLACEHOLDER until the client provides it. The page stays a draft until then.')
+                    ->helperText(fn (?Page $record): string => $record?->template === 'contact'
+                        ? 'Contact page: this text is the short intro under the heading. Phone, email, address and map come from Settings → Contact / General.'
+                        : 'Legal text: PLACEHOLDER until the client provides it. The page stays a draft until then.')
                     ->columnSpanFull(),
             ]),
             SeoTab::make(sitemapDefault: true),

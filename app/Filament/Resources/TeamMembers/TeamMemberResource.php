@@ -43,9 +43,11 @@ class TeamMemberResource extends Resource
             Section::make()->columns(2)->schema([
                 TextInput::make('name')->required()->maxLength(120),
                 TextInput::make('role_title')->required()->maxLength(120),
-                Textarea::make('bio')->rows(3)->columnSpanFull(),
-                ContentTable::mediaSelect('photo_media_asset_id', 'Photo'),
-                Toggle::make('show_on_site'),
+                TextInput::make('experience_years')->label('Years of experience')->numeric()->minValue(0)->maxValue(80),
+                TextInput::make('sort')->label('Order (1 = featured, e.g. CEO)')->numeric()->default(0),
+                Textarea::make('bio')->rows(5)->columnSpanFull(),
+                ContentTable::mediaSelect('photo_media_asset_id', 'Photo (portrait, 4:5)'),
+                Toggle::make('show_on_site')->helperText('Shown in the "Our team" section on the home page.'),
             ]),
         ]);
     }

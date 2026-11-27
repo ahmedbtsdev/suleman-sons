@@ -44,7 +44,8 @@ class StoreEnquiryRequest extends FormRequest
             'email' => ['nullable', 'string', 'email', 'max:191'],
             'location' => ['required', 'string', 'max:255'],
             'projectType' => ['required', 'string', Rule::in(self::PROJECT_TYPES)],
-            'plotSize' => ['required', 'string', 'max:120'],
+            // The contact page's short quotation form has no plot size.
+            'plotSize' => ['required_unless:source,'.LeadSource::ContactPage->value, 'nullable', 'string', 'max:120'],
             'floors' => ['nullable', 'string', 'max:60'],
             'constructionType' => ['nullable', 'string', 'max:60'],
             'budget' => ['nullable', 'string', 'max:120'],
@@ -62,6 +63,7 @@ class StoreEnquiryRequest extends FormRequest
     public function messages(): array
     {
         return array_merge($this->requiredMessages(), [
+            'plotSize.required_unless' => self::MSG_REQUIRED,
             'projectType.in' => self::MSG_REQUIRED,
             'drawing.file' => self::MSG_FILE_TYPE,
             'drawing.uploaded' => self::MSG_FILE_SIZE,
@@ -90,7 +92,7 @@ class StoreEnquiryRequest extends FormRequest
             'email' => $v['email'] ?? null,
             'location' => $v['location'],
             'project_type' => $v['projectType'],
-            'plot_size' => $v['plotSize'],
+            'plot_size' => $v['plotSize'] ?? null,
             'floors' => $v['floors'] ?? null,
             'construction_type' => $v['constructionType'] ?? null,
             'budget' => $v['budget'] ?? null,

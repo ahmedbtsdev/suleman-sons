@@ -1,6 +1,8 @@
 <?php
 
 declare(strict_types=1);
+use App\Models\PageSection;
+use App\Services\Content\ContentVersion;
 use Illuminate\Support\Facades\Route;
 
 // Test 40 / BACKEND-PLAN 13.2: "/" rendered from the seeded CMS equals the approved source.
@@ -65,6 +67,9 @@ function fidelityInventory(DOMDocument $dom, string $rootXpath): array
 
 beforeEach(function (): void {
     seedSite();
+    // Sections added after the approved source (owner request, 2026-11-27) are compared in their own tests.
+    PageSection::query()->whereIn('key', ['our-team'])->update(['is_visible' => false]);
+    ContentVersion::bump();
 });
 
 it('renders every data-section with exactly the source text', function (): void {

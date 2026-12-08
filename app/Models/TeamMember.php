@@ -19,11 +19,11 @@ class TeamMember extends Model
     public array $translatable = ['role_title', 'bio'];
 
     /** @var list<string> */
-    protected $fillable = ['name', 'role_title', 'bio', 'experience_years', 'photo_media_asset_id', 'show_on_site', 'sort'];
+    protected $fillable = ['name', 'role_title', 'bio', 'experience_years', 'phone_e164', 'phone_is_whatsapp', 'photo_media_asset_id', 'show_on_site', 'sort'];
 
     protected function casts(): array
     {
-        return ['show_on_site' => 'boolean', 'sort' => 'integer', 'experience_years' => 'integer'];
+        return ['show_on_site' => 'boolean', 'sort' => 'integer', 'experience_years' => 'integer', 'phone_is_whatsapp' => 'boolean'];
     }
 
     /** @return BelongsTo<MediaAsset, $this> */

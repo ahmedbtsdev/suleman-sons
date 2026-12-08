@@ -44,6 +44,9 @@ class TeamMemberResource extends Resource
                 TextInput::make('name')->required()->maxLength(120),
                 TextInput::make('role_title')->required()->maxLength(120),
                 TextInput::make('experience_years')->label('Years of experience')->numeric()->minValue(0)->maxValue(80),
+                TextInput::make('phone_e164')->label('Public phone (E.164, e.g. +923001234567)')->rules(['nullable', 'regex:/^\+[1-9]\d{7,14}$/'])
+                    ->helperText('Optional. Shown on the team card as Call / WhatsApp buttons and in search engine data. Leave empty to hide.'),
+                Toggle::make('phone_is_whatsapp')->label('This number is on WhatsApp')->default(true),
                 TextInput::make('sort')->label('Order (1 = featured, e.g. CEO)')->numeric()->default(0),
                 Textarea::make('bio')->rows(5)->columnSpanFull(),
                 ContentTable::mediaSelect('photo_media_asset_id', 'Photo (portrait, 4:5)'),

@@ -53,6 +53,13 @@ class ManageGeneralSettings extends BaseSettingsPage
                 TextInput::make('map_embed_url')->url()->columnSpanFull(),
                 TextInput::make('google_maps_url')->url(),
                 TextInput::make('google_business_profile_url')->url(),
+                Repeater::make('offices')->schema([
+                    TextInput::make('name')->required()->placeholder('Royal Palm City'),
+                    TextInput::make('address')->required()->placeholder('Royal Palm City, Gujranwala, Punjab'),
+                    TextInput::make('link')->url()->label('Google Maps link (optional)'),
+                    TextInput::make('embed')->url()->label('Map embed URL (optional)'),
+                ])->columns(2)->defaultItems(0)->reorderable()->columnSpanFull()
+                    ->helperText('Office locations for the top bar, the contact page map and search engines. The first one is the main office. Map links are made from the address when left empty.'),
             ]),
         ]);
     }

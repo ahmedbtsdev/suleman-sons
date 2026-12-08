@@ -29,7 +29,7 @@ class PageController extends Controller
             'page' => $page,
             'vm' => new HomeViewModel(ContentOverlay::none(), $locale),
             'meta' => $meta,
-            'jsonLd' => JsonLdBuilder::genericPage($meta, $locale),
+            'jsonLd' => JsonLdBuilder::genericPage($meta, $locale, $page->seoMeta?->breadcrumb_label ?: (string) $page->getTranslation('title', $locale)),
         ]);
     }
 }

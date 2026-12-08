@@ -5,6 +5,9 @@
     $others = $members->slice(1)->values();
     $suffix = $c['experience_suffix'] ?? 'years of experience';
     $initials = fn (string $name): string => collect(preg_split('/\s+/', trim($name)) ?: [])->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('');
+    // Owner request 2026-12-08: direct Call / WhatsApp buttons for members with a public phone.
+    $direct = fn ($m) => \App\Support\DirectContact::forMember($m);
+    $always = \App\Support\SupportHours::isAlwaysOpen($vm->contact);
 @endphp
 @if ($lead)
 @push('head')
@@ -37,6 +40,15 @@
 .team__card .team__bio{font-size:15px;margin-top:var(--space-3)}
 .team__years{display:inline-flex;align-items:baseline;gap:var(--space-2);margin-top:var(--space-4);padding:6px var(--space-3);border:1px solid var(--line-row);border-radius:var(--radius-round);font-size:13px;color:var(--ink-muted)}
 .team__years strong{font-size:16px;font-weight:600;color:var(--green)}
+.team__direct{position:relative;margin-top:var(--space-6);padding:var(--space-5);background:linear-gradient(135deg,var(--green) 0%,var(--green-deep) 100%);color:var(--white);border-radius:var(--radius-sheet);box-shadow:0 30px 60px -40px rgba(14,59,46,.9);overflow:hidden;max-width:620px}
+.team__direct::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(216,187,130,.25);box-shadow:0 0 0 30px rgba(216,187,130,.05);pointer-events:none}
+.team__direct-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.team__direct h4{margin-top:var(--space-2);font-size:clamp(22px,2.2vw,28px);line-height:1.15;font-weight:500;color:var(--white)}
+.team__direct p{margin-top:var(--space-2);font-size:15px;color:var(--ink-dark-muted);max-width:46ch}
+.team__direct-actions{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}
+.team__cta{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
+.team__cta .cta-btn--call{background:var(--white);color:var(--green);border-color:var(--line-row);box-shadow:none}
+.team__cta .cta-btn--call:hover{border-color:var(--green);background:var(--white)}
 @media (max-width:1100px){.team__card{grid-template-columns:1fr}.team__card .team__photo{max-width:320px}}
 @media (max-width:900px){
   .team__lead{grid-template-columns:1fr;gap:var(--space-7)}
@@ -49,6 +61,8 @@
   .team__badge{left:var(--space-3);bottom:var(--space-3);padding:var(--space-3) var(--space-4)}
   .team__badge strong{font-size:32px}
   .team__card{grid-template-columns:1fr}
+  .team__direct{padding:var(--space-5) var(--space-4)}
+  .team__direct-actions .cta-btn{flex:1 1 100%}
 }
 </style>
 @endpush
@@ -81,6 +95,18 @@
         @if ($paras !== [])
         <div class="team__bio">@foreach ($paras as $para)<p>{{ $para }}</p>@endforeach</div>
         @endif
+        @if ($dc = $direct($lead))
+        @php $firstName = \Illuminate\Support\Str::before($lead->name, ' ') ?: $lead->name; @endphp
+        <div class="team__direct" data-direct-contact>
+          <p class="team__direct-eyebrow">@if ($always)<i class="ss-live" aria-hidden="true"></i>Direct line · 24/7 @else Direct line @endif</p>
+          <h4>{{ \App\Support\DirectContact::isCeo($lead) ? 'Talk directly to our CEO' : 'Talk directly to '.$firstName }}</h4>
+          <p>Speak with {{ $lead->name }} about your plot, design or budget — no middlemen.</p>
+          <div class="team__direct-actions">
+            <a class="cta-btn cta-btn--light cta-ring" href="{{ $dc['tel'] }}">@include('site.partials.cta-icon', ['i' => 'phone'])Call <span class="cta-btn__num">{{ $dc['pretty'] }}</span></a>
+            @if ($dc['whatsapp'])<a class="cta-btn cta-btn--wa" href="{{ $dc['whatsapp'] }}" target="_blank" rel="noopener">@include('site.partials.cta-icon', ['i' => 'wa'])WhatsApp {{ $firstName }}</a>@endif
+          </div>
+        </div>
+        @endif
         @if (filled($c['button_cta']['label'] ?? null))
         <a class="btn btn--primary" href="{{ $c['button_cta']['href'] ?? '#project-enquiry' }}">{{ $c['button_cta']['label'] }} <svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         @endif
@@ -103,6 +129,12 @@
           <h3>{{ $member->name }}</h3>
           @if (filled($member->t('bio')))<p class="team__bio">{{ $member->t('bio') }}</p>@endif
           @if ($member->experience_years)<p class="team__years"><strong>{{ $member->experience_years }}+</strong> {{ $suffix }}</p>@endif
+          @if ($dc = $direct($member))
+          <div class="team__cta" data-direct-contact>
+            <a class="cta-btn cta-btn--sm cta-btn--call" href="{{ $dc['tel'] }}" aria-label="Call {{ $member->name }}, {{ $dc['pretty'] }}">@include('site.partials.cta-icon', ['i' => 'phone'])Call</a>
+            @if ($dc['whatsapp'])<a class="cta-btn cta-btn--sm cta-btn--wa" href="{{ $dc['whatsapp'] }}" target="_blank" rel="noopener" aria-label="WhatsApp {{ $member->name }}">@include('site.partials.cta-icon', ['i' => 'wa'])WhatsApp</a>@endif
+          </div>
+          @endif
         </div>
       </article>
       @endforeach

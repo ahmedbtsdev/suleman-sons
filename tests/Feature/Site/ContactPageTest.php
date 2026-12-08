@@ -41,7 +41,10 @@ it('serves the published contact page with the address, map and the short quotat
         ->toContain('Contact Us &amp; Request a Quotation')
         ->toContain('"@type":"ContactPage"')
         ->toContain('Master City')
-        ->toContain('https://www.google.com/maps?q=Master%20City%2C%20Gujranwala%2C%20Pakistan&amp;output=embed')
+        ->toContain('https://www.google.com/maps?q=Master%20City%2C%20Gujranwala%2C%20Punjab%2C%20Pakistan&amp;output=embed')
+        // Second office (owner request 2026-12-08): tab + lazily loaded map.
+        ->toContain('Royal Palm City')
+        ->toContain('data-src="https://www.google.com/maps?q=Royal%20Palm%20City%2C%20Gujranwala%2C%20Punjab%2C%20Pakistan&amp;output=embed"')
         ->toContain('id="enq-form" data-source="contact_page"')
         ->toContain('name="projectType"')
         ->toContain('name="drawing"')

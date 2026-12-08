@@ -76,9 +76,13 @@
             </g>
             <polyline class="dl s-green an an-draw ad-b5p du-mid" pathLength="1" stroke-width="1" points="530,311 750,311 860,231"/>
           </svg>
-          <div class="m-photo" aria-hidden="false">
+@php $heroPhoto = $vm->asset($c['hero_image'] ?? null); @endphp
+{{-- Owner request 2026-12-08: no photo after the 3D build. With the hero image cleared in the CMS the build stays as the final frame. --}}
+          <div class="m-photo" @if ($heroPhoto) aria-hidden="false" @else hidden aria-hidden="true" @endif>
             <div class="m-photo__ap an an-ap ad-b6 du-slow">
-              <x-site.picture :asset="$vm->asset($c['hero_image'] ?? null)" :alt-override="$c['hero_image_alt'] ?? null" width="1600" height="1600" fetchpriority="high" decoding="async" sizes="(max-width: 900px) 100vw, 50vw" />
+@if ($heroPhoto)
+              <x-site.picture :asset="$heroPhoto" :alt-override="$c['hero_image_alt'] ?? null" width="1600" height="1600" fetchpriority="high" decoding="async" sizes="(max-width: 900px) 100vw, 50vw" />
+@endif
             </div>
           </div>
           <svg class="m-wire an an-wire ad-b4 du-2300" viewBox="0 0 920 620" overflow="visible" aria-hidden="true">

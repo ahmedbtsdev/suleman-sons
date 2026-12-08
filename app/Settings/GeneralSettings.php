@@ -45,6 +45,9 @@ class GeneralSettings extends Settings
 
     public ?string $google_business_profile_url;
 
+    // office locations: list of {name, address, link?, embed?} rows (App\Support\Offices)
+    public array $offices;
+
     public static function group(): string
     {
         return 'general';

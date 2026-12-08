@@ -93,6 +93,7 @@
 <style>:root{@foreach ($changedTokens as $token => $hex)--{{ $token }}:{{ $hex }};@endforeach}</style>
 @endif
 @include('site.partials.analytics')
+@include('site.partials.cta-styles')
 @stack('head')
 </head>
 <body>
@@ -101,6 +102,7 @@
 @endif
 <a class="rt-skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ss-logo-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.055 0 0 0 0 0.231 0 0 0 0 0.180 0.361 1.216 0.123 0 -0.45"/></filter><filter id="ss-logo-keep" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0.361 1.216 0.123 0 -0.45"/></filter></svg>
+@include('site.partials.topbar')
 @include('site.partials.nav')
 
 @include('site.partials.mega')
@@ -114,6 +116,9 @@
 </main>
 
 @yield('footer')
+
+@include('site.partials.whatsapp-float')
+@include('site.partials.mobile-cta')
 
 <script>window.SS_CONFIG = @json($ssConfig);</script>
 <script src="{{ $siteVersion('js/ss-api.js') }}"></script>

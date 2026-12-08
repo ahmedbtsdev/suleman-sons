@@ -4,17 +4,21 @@ declare(strict_types=1);
 
 namespace App\Services\Seo;
 
+use App\Cms\ContentOverlay;
 use App\Models\Faq;
 use App\Models\MediaAsset;
 use App\Models\Project;
 use App\Models\Review;
 use App\Models\Service;
 use App\Models\ServiceArea;
+use App\Models\TeamMember;
 use App\Settings\BrandingSettings;
 use App\Settings\ContactSettings;
 use App\Settings\GeneralSettings;
 use App\Settings\SeoSettings;
 use App\Settings\SocialSettings;
+use App\Support\SupportHours;
+use Illuminate\Support\Str;
 
 /**
  * 10.2: one JSON-LD @graph per page. Only facts that exist in the CMS are emitted: unset or empty
@@ -36,8 +40,7 @@ final class JsonLdBuilder
         $image = self::asset($seo->default_og_asset_id ?? $branding->og_default_asset_id);
         $phone = collect($contact->phones)->first(fn ($p): bool => (bool) ($p['show_on_site'] ?? false) && filled($p['number_e164'] ?? null));
         $email = collect($contact->emails)->first(fn ($e): bool => (bool) ($e['show_on_site'] ?? false) && filled($e['address'] ?? null));
-        $hours = collect($contact->business_hours)->reject(fn ($h): bool => (bool) ($h['closed'] ?? false) || blank($h['open'] ?? null) || blank($h['close'] ?? null));
-        $days = ['mon' => 'Monday', 'tue' => 'Tuesday', 'wed' => 'Wednesday', 'thu' => 'Thursday', 'fri' => 'Friday', 'sat' => 'Saturday', 'sun' => 'Sunday'];
+        $people = self::people($home, $locale);
 
         $org = [
             '@type' => $seo->organization_schema_type ?: 'GeneralContractor',
@@ -49,32 +52,128 @@ final class JsonLdBuilder
             'image' => $image !== null ? url($image->url()) : null,
             'description' => $general->description,
             'areaServed' => self::areaServed(),
-            'address' => $general->address_lines === [] ? null : [
-                '@type' => 'PostalAddress',
-                'streetAddress' => implode(', ', array_filter($general->address_lines)),
-                'addressLocality' => $general->city,
-                'addressRegion' => $general->province,
-                'postalCode' => $general->postal_code,
-                'addressCountry' => $general->country,
-            ],
+            'address' => self::addresses($general),
             'telephone' => $phone['number_e164'] ?? null,
             'email' => $email['address'] ?? null,
+            'contactPoint' => self::contactPoints($contact),
             'sameAs' => array_values(array_filter(app(SocialSettings::class)->toArray(), fn ($v): bool => is_string($v) && $v !== '')),
-            'openingHoursSpecification' => $hours->map(fn ($h): array => [
-                '@type' => 'OpeningHoursSpecification',
-                'dayOfWeek' => $days[$h['day'] ?? ''] ?? null,
-                'opens' => $h['open'],
-                'closes' => $h['close'],
-            ])->values()->all(),
+            'openingHoursSpecification' => self::openingHours($contact),
             'geo' => $general->latitude !== null && $general->longitude !== null
                 ? ['@type' => 'GeoCoordinates', 'latitude' => $general->latitude, 'longitude' => $general->longitude]
                 : null,
+            'founder' => $people['founder'] !== null ? ['@id' => $people['founder']] : null,
+            'employee' => array_map(fn (array $p): array => ['@id' => $p['@id']], $people['nodes']),
         ];
 
         return [
             ['@type' => 'WebSite', '@id' => $home.'#website', 'name' => $general->company_name, 'url' => $home, 'inLanguage' => $locale, 'publisher' => ['@id' => $home.'#org']],
             $org,
+            ...$people['nodes'],
         ];
+    }
+
+    /**
+     * Opening hours from Settings → Contact & hours. 24/7 (all seven days 00:00–23:59, owner-provided
+     * 2026-12-08) is compressed into one specification; otherwise one entry per open day.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function openingHours(ContactSettings $contact): array
+    {
+        if (SupportHours::isAlwaysOpen($contact)) {
+            return [self::alwaysOpen()];
+        }
+
+        return collect($contact->business_hours)
+            ->reject(fn ($h): bool => ! is_array($h) || (bool) ($h['closed'] ?? false) || blank($h['open'] ?? null) || blank($h['close'] ?? null))
+            ->map(fn (array $h): array => [
+                '@type' => 'OpeningHoursSpecification',
+                'dayOfWeek' => SupportHours::DAYS[$h['day'] ?? ''] ?? null,
+                'opens' => $h['open'],
+                'closes' => $h['close'],
+            ])->values()->all();
+    }
+
+    /** @return array<string, mixed> one OpeningHoursSpecification covering the whole week, round the clock */
+    private static function alwaysOpen(): array
+    {
+        return ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array_values(SupportHours::DAYS), 'opens' => '00:00', 'closes' => '23:59'];
+    }
+
+    /**
+     * One ContactPoint per public phone (show_on_site), plus the WhatsApp number when it is not one of
+     * them. Nothing without a number.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function contactPoints(ContactSettings $contact): array
+    {
+        $hours = SupportHours::isAlwaysOpen($contact) ? self::alwaysOpen() : null;
+        $point = fn (string $number, ?string $name, string $type): array => [
+            '@type' => 'ContactPoint',
+            'telephone' => $number,
+            'contactType' => $type,
+            'name' => $name,
+            'areaServed' => 'PK',
+            'availableLanguage' => ['English', 'Urdu'],
+            'hoursAvailable' => $hours,
+        ];
+
+        $points = [];
+        foreach ((array) $contact->phones as $row) {
+            $number = is_array($row) ? trim((string) ($row['number_e164'] ?? '')) : '';
+            if ($number === '' || ! (bool) ($row['show_on_site'] ?? false) || isset($points[$number])) {
+                continue;
+            }
+            $label = trim((string) ($row['label'] ?? ''));
+            $type = preg_match('/sales|quot|estimat/i', $label) === 1 ? 'sales' : 'customer service';
+            $points[$number] = $point($number, $label !== '' ? $label : null, $type);
+        }
+
+        $whatsapp = trim((string) $contact->whatsapp_number_e164);
+        if ($whatsapp !== '' && ! isset($points[$whatsapp])) {
+            $points[$whatsapp] = $point($whatsapp, 'WhatsApp', 'customer service');
+        }
+
+        return array_values($points);
+    }
+
+    /**
+     * Leadership team as Person nodes: published, show_on_site members only (never drafts, also in a
+     * preview). The founder is the Chief Executive, else the first member in sort order.
+     *
+     * @return array{nodes: list<array<string, mixed>>, founder: ?string}
+     */
+    private static function people(string $home, string $locale): array
+    {
+        $members = ContentOverlay::none()->items(TeamMember::class, fn ($q) => $q->where('show_on_site', true)->with('photo.media')->ordered());
+
+        $nodes = [];
+        $founder = null;
+        foreach ($members as $member) {
+            $name = trim((string) $member->name);
+            if ($name === '') {
+                continue;
+            }
+            $id = $home.'#person-'.Str::slug($name);
+            $role = trim((string) $member->getTranslation('role_title', $locale));
+            $photo = $member->photo?->url() ?? '';
+
+            $nodes[$id] = [
+                '@type' => 'Person',
+                '@id' => $id,
+                'name' => $name,
+                'jobTitle' => $role !== '' ? $role : null,
+                'image' => $photo !== '' ? url($photo) : null,
+                'telephone' => filled($member->phone_e164) ? trim((string) $member->phone_e164) : null,
+                'worksFor' => ['@id' => $home.'#org'],
+            ];
+            if ($founder === null && stripos($role, 'Chief Executive') !== false) {
+                $founder = $id;
+            }
+        }
+
+        return ['nodes' => array_values($nodes), 'founder' => $founder ?? array_key_first($nodes)];
     }
 
     /**
@@ -159,15 +258,37 @@ final class JsonLdBuilder
         ], self::breadcrumbs([['Home', $home], ['Projects', SeoResolver::absolute('/projects')], [(string) $project->getTranslation('title', $locale), $url]])]);
     }
 
-    /** Pages without their own schema (legal, project list): base + WebPage. */
-    public static function genericPage(array $meta, string $locale = 'en'): array
+    /**
+     * Pages without their own schema (legal, project list, contact): base + WebPage. A ContactPage is
+     * about the organization: its node points at the org (with its addresses, phones, contact points
+     * and hours in the same graph) and gets a Home › Contact breadcrumb ($crumb: the page's short label).
+     */
+    public static function genericPage(array $meta, string $locale = 'en', ?string $crumb = null): array
     {
         $home = SeoResolver::absolute('/');
+        $type = $meta['schema_type'] ?? null ?: 'WebPage';
+        $contact = $type === 'ContactPage';
+        $url = (string) $meta['canonical'];
 
-        return self::document([...self::base($locale), array_merge([
-            '@type' => $meta['schema_type'] ?? null ?: 'WebPage', 'url' => $meta['canonical'], 'name' => $meta['title'], 'inLanguage' => $locale,
+        $node = [
+            '@type' => $type, 'url' => $meta['canonical'], 'name' => $meta['title'], 'inLanguage' => $locale,
             'isPartOf' => ['@id' => $home.'#website'],
-        ], $meta['schema_extra'] ?? [])]);
+        ];
+        if ($contact) {
+            $node = ['@id' => $url.'#webpage', ...$node,
+                'description' => $meta['description'] ?? null,
+                'about' => ['@id' => $home.'#org'],
+                'mainEntity' => ['@id' => $home.'#org'],
+                'breadcrumb' => ['@id' => $url.'#breadcrumb'],
+            ];
+        }
+
+        $graph = [...self::base($locale), array_merge($node, $meta['schema_extra'] ?? [])];
+        if ($contact) {
+            $graph[] = self::breadcrumbs([['Home', $home], [filled($crumb) ? (string) $crumb : (string) $meta['title'], $url]], $url.'#breadcrumb');
+        }
+
+        return self::document($graph);
     }
 
     /** @return array<string, mixed> */
@@ -237,6 +358,33 @@ final class JsonLdBuilder
             '@id' => $id,
             'itemListElement' => array_map(fn (array $item, int $i): array => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $item[0], 'item' => $item[1]], $items, array_keys($items)),
         ];
+    }
+
+    /**
+     * PostalAddress of the office, or a list of them when there are several offices (Settings → General →
+     * offices). Null while no address is set: never invented.
+     *
+     * @return array<string, mixed>|list<array<string, mixed>>|null
+     */
+    private static function addresses(GeneralSettings $general): ?array
+    {
+        $postal = fn (string $street): array => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => $street,
+            'addressLocality' => $general->city,
+            'addressRegion' => $general->province,
+            'postalCode' => $general->postal_code,
+            'addressCountry' => $general->country,
+        ];
+
+        $offices = array_values(array_filter((array) ($general->offices ?? []), fn ($o): bool => is_array($o) && filled($o['address'] ?? null)));
+        if ($offices !== []) {
+            $list = array_map(fn (array $o): array => $postal(trim((string) $o['address'])), $offices);
+
+            return count($list) === 1 ? $list[0] : $list;
+        }
+
+        return $general->address_lines === [] ? null : $postal(implode(', ', array_filter($general->address_lines)));
     }
 
     /** @return list<array<string, string>> cities with status base/served (published) */
